@@ -165,7 +165,7 @@ import SwiftUI
 
     @AppStorage("MAAUseAdbLite") var useAdbLite = true
 
-    @AppStorage("MAAToolsMode") var toolsMode = MaaToolsMode.BGR
+    @AppStorage("MAAToolsMode") var toolsMode = MaaToolsMode.MacSCK
 
     @AppStorage("MAATouchMode") var touchMode = MaaTouchMode.maatouch {
         didSet {
@@ -373,6 +373,11 @@ extension MAAViewModel {
     }
 
     func resetStatus() {
+        if touchMode == .MacPlayTools, toolsMode == .MacSCK {
+            Task { [handle] in
+                _ = await handle?.releaseScreencap()
+            }
+        }
         status = .idle
         cancelRunDurationLimit()
         medicineUsedTimes = 0
