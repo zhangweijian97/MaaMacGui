@@ -5,9 +5,9 @@
 	<key>CFBundleDisplayName</key>
 	<string>MAA Dev</string>
 	<key>CFBundleShortVersionString</key>
-	<string>6.23.4</string>
+	<string>6.24.0</string>
 	<key>CFBundleVersion</key>
-	<string>1055</string>
+	<string>1063</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSExceptionDomains</key>
